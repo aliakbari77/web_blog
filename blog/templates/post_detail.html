@@ -1,0 +1,6 @@
+<h1>{{ post.title }}</h1>
+<h5>{{ post.description }}</h5>
+{% if enable_edit %}
+<a href="edit/">edit</a>
+<a href="delete/">delete</a>
+{% endif %}

@@ -1,0 +1,15 @@
+<form method="post">
+    {% csrf_token %}
+    <div>
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username">
+    </div>
+    <div>
+        <label for="password">Password</label>
+        <input type="text" name="password" id="password">
+    </div>
+    <input type="submit">
+</form>
+{% if error %}
+{{ error }}
+{% endif %}

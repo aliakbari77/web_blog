@@ -1,0 +1,10 @@
+<form method="post">
+    {% csrf_token %}
+    <div>
+        <h5>Are you sure you want to delete "{{ post.title }}" post?</h5>
+        <input type="submit">
+    </div>
+</form>
+{% if message %}
+{{ message }}
+{% endif %}

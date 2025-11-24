@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: flex; 
+            align-items: center;
+            flex-direction: column; 
+            gap: 1rem; 
+            width: 80%; 
+            padding: 1rem;">
+    {% for p in posts %}
+        <div class="card" style="display: flex; flex-direction: row; gap: 1rem; padding: 1rem; width: 100%;">
+            <div>
+                <img src="{% if p.user.profile.image %}{{ p.user.profile.image.url }}{% endif %}"
+                     alt="" 
+                     width="50px"
+                     height="50px"
+                     style="border-radius: 50rem;">
+            </div>
+            <div>
+                <div>
+                    <a href="posts/{{ p.id }}/"><h4>{{ p.title }}</h4></a>
+                    <p>{{ p.create_at }}</p>
+                </div>
+                <hr>
+                <h5>{{ p.description }}</h5>
+                <h6>{{ p.user }}</h6>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
